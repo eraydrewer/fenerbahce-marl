@@ -1136,7 +1136,54 @@ footer {
     font-size: 30px;
   }
 }
-  </style>
+  
+/* Vereinsauftritt der Startseite */
+.club-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: 340px; padding: 48px max(5%, calc((100% - 1400px) / 2));
+  color: #fff; background: linear-gradient(115deg,#06163b 0%,#0b265d 58%,#153c79 100%);
+}
+.club-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .20;
+  background: repeating-linear-gradient(125deg, transparent 0 42px, #5276b2 43px 44px, transparent 45px 90px);
+  mask-image: linear-gradient(to right, transparent 15%, black 100%);
+}
+.club-hero .hero-content { max-width: 1400px; gap: 30px; justify-content: space-between; }
+.club-hero .hero-text { position: relative; z-index: 1; }
+.hero-kicker { display:flex; align-items:center; gap:10px; font:700 12px/1.4 Montserrat,Arial,sans-serif; letter-spacing:2px; color:#ffda00; }
+.hero-kicker span { width:28px; height:3px; border-radius:3px; background:#ffda00; }
+.club-hero h1 { margin: 14px 0 10px; color: #fff; font-size:clamp(36px,4.6vw,68px); font-weight:700; line-height:1.04; letter-spacing:-1.8px; }
+.club-hero p { color:#d5dff2; font-size:clamp(16px,1.7vw,22px); }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
+.hero-actions a { display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:13px 20px; border-radius:7px; text-decoration:none; font:700 14px/1.3 Montserrat,Arial,sans-serif; transition:background .2s,color .2s; }
+.hero-primary { background:#ffd800; color:#071c4a; border:1px solid #ffd800; }
+.hero-primary:hover { background:#ffe655; }
+.hero-secondary { color:white; border:1px solid #8296b8; background:#ffffff0a; }
+.hero-secondary:hover { background:#ffffff20; }
+.hero-actions a:focus-visible { outline:3px solid white; outline-offset:3px; }
+.hero-crest { width:clamp(150px,22vw,280px); aspect-ratio:1; flex:0 0 auto; display:grid; place-items:center; border:1px solid #ffffff3b; border-radius:50%; box-shadow:0 0 0 18px #ffffff08,0 0 0 36px #ffffff06; }
+.club-hero .hero-logo { width:72%; height:72%; filter:drop-shadow(0 8px 14px #0005); }
+@media(min-width:1001px) {
+  .home-info { max-width:1500px; margin:0 auto; padding:28px 3%; }
+  .home-grid { grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr); gap:18px; background:transparent; box-shadow:none; overflow:visible; }
+  .home-box { background:#fff; border:1px solid #dfe4ed; border-radius:12px; padding:22px; box-shadow:0 4px 16px #071c4a0b; min-width:0; }
+  .home-box + .home-box { border-left:1px solid #dfe4ed; }
+}
+.home-box .box-title { display:flex; align-items:center; gap:10px; }
+.home-box .box-title::before { content:""; width:4px; height:21px; border-radius:3px; background:#ffd800; flex:none; }
+@media(max-width:800px) {
+  .club-hero { padding:30px 20px; min-height:0; }
+  .club-hero .hero-content { flex-direction:column-reverse; gap:20px; text-align:center; }
+  .hero-kicker,.hero-actions { justify-content:center; }
+  .hero-kicker { font-size:10px; letter-spacing:1.3px; }
+  .club-hero h1 { font-size:clamp(32px,8vw,48px); letter-spacing:-1px; }
+  .hero-crest { width:115px; box-shadow:0 0 0 8px #ffffff08,0 0 0 16px #ffffff06; }
+  .club-hero .hero-logo { width:80%; height:80%; }
+  .hero-actions { margin-top:18px; gap:8px; }
+  .hero-actions a { padding:11px 13px; font-size:12px; }
+}
+@media(prefers-reduced-motion:reduce) { .hero-actions a { transition:none; } }
+</style>
 
   <script
   defer
@@ -1327,23 +1374,19 @@ footer {
 </header>
 
 
-<section class="hero">
-
+<section class="hero club-hero" aria-labelledby="club-hero-title">
   <div class="hero-content">
-
-    <img
-      src="logo.png"
-      alt="Fenerbahçe Marl Wappen"
-      class="hero-logo"
-    >
-
     <div class="hero-text">
-      <h1>Willkommen bei Fenerbahçe Marl 1989</h1>
+      <div class="hero-kicker"><span></span> FENERBAHÇE MARL · SEIT 1989</div>
+      <h1 id="club-hero-title">Willkommen bei<br>Fenerbahçe Marl</h1>
       <p>Ein Verein. Eine Familie. Ein Ziel.</p>
+      <div class="hero-actions">
+        <a class="hero-primary" href="news.html">Aktuelle News <span aria-hidden="true">→</span></a>
+        <a class="hero-secondary" href="erste-mannschaft.html">Mannschaften ansehen</a>
+      </div>
     </div>
-
+    <div class="hero-crest" aria-hidden="true"><img src="logo.png" alt="" class="hero-logo"></div>
   </div>
-
 </section>
 
 
@@ -1870,20 +1913,10 @@ const previewText =
   } catch (error) {
 
   console.error(error);
-
-if (!localStorage.getItem(HOME_NEWS_CACHE_KEY)) {
-
-  homeNewsContainer.innerHTML = `
-    <div style="color:#777;">
-      News werden geladen...
-    </div>
-  `;
-
-}
-
-setTimeout(() => {
-  loadHomeNews();
-}, 5000);
+  if (!localStorage.getItem(HOME_NEWS_CACHE_KEY)) {
+    homeNewsContainer.innerHTML = `<div style="color:#5f6673;line-height:1.5;">News sind momentan nicht erreichbar. Ein neuer Versuch erfolgt automatisch.</div>`;
+  }
+  setTimeout(loadHomeNews, 30000);
 
 }
 
